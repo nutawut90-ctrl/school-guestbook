@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200"> 
+    <title>โรงเรียนท่าลี่วิทยา - Thaliwittaya School</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap');
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #0f172a;
+            --accent-gold: #facc15;
+            --light-bg: #f3f4f6;
+            --white: #ffffff;
+            --text-dark: #333;
+            --text-muted: #64748b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            /* 2. บังคับความกว้างขั้นต่ำของ body ให้เท่ากับหน้าจอคอม */
+            min-width: 1200px; 
+            overflow-x: auto;
+        }
+
+        /* Top Header Area */
+        .top-bar {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            min-width: 1200px;
+        }
+
+        .header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--accent-gold);
+            /* 3. ปิดการ flex-wrap เพื่อไม่ให้โลโก้ดีดลงข้างล่างในมือถือ */
+            flex-wrap: nowrap; 
+            gap: 15px;
+            min-width: 1200px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0; /* ป้องกันโลโก้โดนบีบ */
+        }
+
+        .school-logo {
+            width: 70px;
+            height: auto;
+        }
+
+        .school-name h1 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--primary-blue);
+            white-space: nowrap;
+        }
+
+        .school-name p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Navigation Menu */
+        .main-nav {
+            background-color: var(--primary-blue);
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            min-width: 1200px;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 18px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .main-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent-gold);
+        }
+
+        /* Layout Grid - ล็อคความกว้างตายตัว */
+        .main-container {
+            width: 1200px; /* เปลี่ยนจาก max-width เป็น width */
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 260px 1fr 300px;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-box {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .box-header {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 15px;
+            border-left: 5px solid var(--accent-gold);
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-list li{
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .menu-list li:hover {
+            background: #f8fafc;
+            padding-left: 20px;
+            color: var(--primary-blue);
+        }
+
+        .menu-list li a{
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: url('https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/refs/heads/main/herobanner.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            width: 100%;
+            aspect-ratio: 1500 / 800;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .read-more-btn {
+            position: absolute;
+            bottom: 8%;
+            right: 5%;
+            padding: 10px 20px;
+            background: var(--accent-gold);
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        /* Quick Access Icons */
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-grid {
+            display: grid;
+            /* ล็อคคอลัมน์ให้คงที่ ไม่ให้ยุบตามจอ */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 12px;
+        }
+
+        .quick-card {
+            background: var(--white);
+            padding: 15px 10px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-card img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        /* News Cards */
+        .news-grid {
+            display: grid;
+            /* ล็อคให้เป็น 3 คอลัมน์เสมอ */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .news-img { width: 100%; height: 140px; object-fit: cover; }
+        .news-body { padding: 12px; }
+        .news-title { font-weight: bold; font-size: 13px; color: var(--primary-blue); line-height: 1.4; }
+
+        /* Administrator Card */
+        .admin-card {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .admin-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            padding: 40px 5% 20px 5%;
+            margin-top: 40px;
+            min-width: 1200px;
+        }
+
+        .footer-grid {
+            display: grid;
+            /* ล็อคคอลัมน์ฟุตเตอร์ */
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* เมนูแนวตั้งด้านซ้าย */
+        .vertical-menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px 0;
+        }
+
+        .menu-row-item {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+
+        .menu-row-item i { width: 20px; text-align: center; color: var(--primary-blue); }
+        .menu-row-text { font-size: 14px; }
+        .menu-row-item:hover { transform: translateX(5px); border-left-color: var(--accent-gold); }
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div><i class="fas fa-bullhorn"></i> ยินดีต้อนรับสู่โรงเรียนท่าลี่วิทยา</div>
+        <div>สพม.เลย หนองบัวลำภู</div>
+    </div>
+
+    <header class="header">
+        <div class="logo-section">
+            <img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/1adba030d53e30818ddd4db7ac74d75f706a400a/logo.png" alt="Logo" class="school-logo"> 
+            <div class="school-name">
+                <h1>โรงเรียนท่าลี่วิทยา</h1>
+                <p>THALIWITTAYA SCHOOL</p>
+                <p style="color: var(--accent-gold); font-weight: normal;">มุ่งพัฒนาผู้เรียน สู่ความเป็นเลิศทางวิชาการและคุณธรรม</p>
+            </div>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="ค้นหาข้อมูล..." style="padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; width: 220px;">
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+        <a href="about.html">คณะผู้บริหาร</a>
+        <a href="news.html">ข่าวประชาสัมพันธ์</a>
+        <a href="gallery.html">ภาพกิจกรรม</a>
+        <a href="curriculum.html">ถาม-ตอบ(Q&A)</a>
+        <a href="staff.html">สมุดเยี่ยม</a>
+        <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+
+    <div class="main-container">
+        
+        <aside class="left-sidebar">
+            <div class="sidebar-box">
+                <div class="box-header"><i class="fas fa-bars"></i> ข้อมูลพื้นฐาน</div>
+                <div class="vertical-menu-container">
+                    <a href="#" class="menu-row-item"><i class="fas fa-school"></i><span class="menu-row-text">ข้อมูลพื้นฐานโรงเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-landmark"></i><span class="menu-row-text">ประวัติโรงเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-shield-alt"></i><span class="menu-row-text">สัญลักษณ์โรงเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-lightbulb"></i><span class="menu-row-text">วิสัยทัศน์ / ปรัชญา</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-chart-line"></i><span class="menu-row-text">แผนพัฒนาการศึกษา</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-tasks"></i><span class="menu-row-text">แผนปฏิบัติการโรงเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-bullseye"></i><span class="menu-row-text">พันธกิจ/เป้าหมาย/กลยุทธ์</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-sitemap"></i><span class="menu-row-text">โครงสร้างโรงเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-book-open"></i><span class="menu-row-text">หลักสูตรที่เปิดสอน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-user-tie"></i><span class="menu-row-text">ทำเนียบผู้บริหาร</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-users-cog"></i><span class="menu-row-text">คณะกรรมการสถานศึกษา</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-user-graduate"></i><span class="menu-row-text">คณะกรรมการนักเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-chalkboard-teacher"></i><span class="menu-row-text">ข้อมูลครู</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-users"></i><span class="menu-row-text">ข้อมูลนักเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-building"></i><span class="menu-row-text">ข้อมูลอาคารสถานที่</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-calendar-alt"></i><span class="menu-row-text">ปฏิทินกิจกรรม</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-music"></i><span class="menu-row-text">เพลงโรงเรียน</span></a>
+                    <a href="#" class="menu-row-item"><i class="fas fa-file-signature"></i><span class="menu-row-text">พรรณางาน</span></a>
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="box-header"><i class="fas fa-laptop-code"></i> ระบบงานภายใน</div>
+                <ul class="menu-list">
+                    <li><a href="#"><i class="fas fa-envelope-open-text"></i>สารบรรณอิเล็กทรอนิกส์</a></li>
+                    <li><a href="#"><i class="fas fa-users-cog"></i>ระบบบุคลากร</a></li>
+                    <li><a href="#"><i class="fas fa-boxes-stacked"></i>ระบบงานพัสดุ</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i>ระบบประเมิน ITA Online</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="center-content">
+            <div class="hero-banner">
+                <button class="read-more-btn">อ่านเพิ่มเติม →</button>
+            </div>
+
+            <div class="section-title">✨ บริการด่วน (Quick Access)</div>
+            <div class="quick-grid">
+                <a href="#"><div class="quick-card"><img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/refs/heads/main/ico%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1.png" alt="Activities"><span>ภาพกิจกรรม</span></div></a>
+                <a href="#"><div class="quick-card"><img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/refs/heads/main/ico%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%9C%E0%B8%A5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99.png" alt="Grades"><span>ตรวจผลการเรียน</span></div></a>
+                <a href="#"><div class="quick-card"><img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/refs/heads/main/ico%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B9%82%E0%B8%AB%E0%B8%A5%E0%B8%94%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3.png" alt="Download"><span>ดาวน์โหลดเอกสาร</span></div></a>
+            </div>
+
+            <div class="section-title">📰 ข่าวประชาสัมพันธ์</div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/300x180" class="news-img">
+                    <div class="news-body"><div class="news-title">ประชุมผู้ปกครองนักเรียน 1/2567</div></div>
+                </div>
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/300x180" class="news-img">
+                    <div class="news-body"><div class="news-title">รับสมัครนักเรียน ม.1 และ ม.4</div></div>
+                </div>
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/300x180" class="news-img">
+                    <div class="news-body"><div class="news-title">กิจกรรมวันต้นไม้ประจำชาติ</div></div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="sidebar-box">
+                <div class="box-header"><i class="fas fa-user-tie"></i> ผู้บริหารสถานศึกษา</div>
+                <div class="admin-card"><img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/1adba030d53e30818ddd4db7ac74d75f706a400a/%E0%B8%9C%E0%B8%AD.%E0%B9%80%E0%B8%89%E0%B8%A5%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B8%A32.png" class="admin-img"></div>
+                <div class="admin-card"><img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/refs/heads/main/%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%97%E0%B8%B4%E0%B8%9E%E0%B8%A2%E0%B9%8C3.png" class="admin-img"></div>
+                <div class="admin-card"><img src="https://raw.githubusercontent.com/nutawut90-ctrl/school-assets/refs/heads/main/%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%9E%E0%B8%A3%E0%B8%8A%E0%B8%B1%E0%B8%A23.png" class="admin-img"></div>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3>โรงเรียนท่าลี่วิทยา</h3>
+                <p><i class="fas fa-map-marker-alt"></i> เลขที่ 95 หมู่ 1 ตำบลท่าลี่ อำเภอท่าลี่ จังหวัดเลย 42140</p>
+                <p><i class="fas fa-phone-alt"></i> 042-889214</p>
+                <p><i class="fas fa-envelope"></i> thaliwittaya@gmail.com</p>
+            </div>
+            <div>
+                <h4>ลิงก์ภายนอก</h4>
+                <p><a href="https://sesaolenb.go.th/mainpage" style="color:white;text-decoration:none;">สพม.เลย หนองบัวลำภู</a></p>
+                <p><a href="https://www.moe.go.th" style="color:white;text-decoration:none;">กระทรวงศึกษาธิการ</a></p>
+            </div>
+            <div>
+                <h4>ติดตามเรา</h4>
+                <p><i class="fab fa-facebook"></i> Facebook</p>
+                <p><i class="fab fa-tiktok"></i> TikTok</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; opacity: 0.7;">© 2026 โรงเรียนท่าลี่วิทยา</p>
+    </footer>
+
+</body>
+</html>
